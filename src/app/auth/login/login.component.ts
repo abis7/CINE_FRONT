@@ -1,4 +1,3 @@
-// src/app/auth/login/login.component.ts
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +9,7 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss' // Usaremos este SCSS
+  styleUrl: './login.component.scss'
 })
 export class LoginComponent {
   email: string = '';
@@ -37,23 +36,39 @@ export class LoginComponent {
     this.loading = true;
     this.errorMessage = '';
 
-    this.authService.login({ email: this.email, password: this.password })
-      .subscribe({
-        next: (response) => {
-          this.loading = false;
-          if (response.error) {
-            this.errorMessage = response.message || 'Credenciales incorrectas'; 
-          } else {
-            this.authService.setToken(response.data.token);
-            localStorage.setItem('user', JSON.stringify(response.data.user)); 
+    // CORRECCIÓN: Llamar con dos parámetros separados
+    this.authService.login(this.email, this.password).subscribe({
+      next: (response) => {
+        this.loading = false;
+        console.log('=== LOGIN RESPONSE ===');
+        console.log('Full response:', response);
+        
+        if (response.error) {
+          this.errorMessage = response.msg || 'Error al iniciar sesión';
+        } else {
+          // Extraer token y datos de usuario
+          const token = response.token || response.accessToken || response.jwt;
+          const userData = response.data;
+          
+          console.log('Token extracted:', token);
+          console.log('User data extracted:', userData);
+          
+          if (token && userData) {
+            this.authService.setToken(token);
+            this.authService.setUser(userData);
+            console.log('Token and user saved to localStorage');
             this.router.navigate(['/movies']);
+          } else {
+            console.error('No token or user data found in response!');
+            this.errorMessage = 'Error: Respuesta inválida del servidor';
           }
-        },
-        error: (error) => {
-          this.loading = false;
-          this.errorMessage = 'Error al iniciar sesión. Verifique sus credenciales.';
-          console.error('Login error:', error);
         }
-      });
+      },
+      error: (error) => {
+        this.loading = false;
+        console.error('Login error:', error);
+        this.errorMessage = 'Error al conectar con el servidor';
+      }
+    });
   }
 }
