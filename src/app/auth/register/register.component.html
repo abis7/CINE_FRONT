@@ -1,0 +1,87 @@
+<div class="gradient-bg d-flex align-items-center justify-content-center p-3 py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5"> 
+        <div class="custom-card p-4 p-md-5 fade-in">
+          
+          <div class="text-center mb-4">
+            <i class="bi bi-person-plus-fill" style="font-size: 3rem; color: #FFC107;"></i> 
+            <h1 class="h3 fw-bold mt-3 mb-2 text-light">Solicitar Acceso</h1>
+            <p class="text-muted mb-0">Complete el formulario para crear una cuenta</p>
+          </div>
+
+          <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center" role="alert" style="background-color: #1a322e; color: #10B981; border-left: 5px solid #10B981;">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <div>{{ successMessage }}</div>
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center" role="alert">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            <div>{{ errorMessage }}</div>
+          </div>
+
+          <form (ngSubmit)="onSubmit()">
+            
+            <div class="mb-3">
+              <label for="nombre" class="form-label text-light">Nombre <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="nombre" [(ngModel)]="formData.nombre" name="nombre" placeholder="Juan" required autocomplete="given-name" />
+            </div>
+
+            <div class="mb-3">
+              <label for="apellidos" class="form-label text-light">Apellidos <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="apellidos" [(ngModel)]="formData.apellidos" name="apellidos" placeholder="Pérez García" required autocomplete="family-name" />
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label text-light">Correo Electrónico <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" [(ngModel)]="formData.email" name="email" placeholder="correo@ejemplo.com" required autocomplete="email" />
+            </div>
+
+            <div class="mb-3">
+              <label for="telefono" class="form-label text-light">Teléfono</label>
+              <input type="tel" class="form-control" id="telefono" [(ngModel)]="formData.telefono" name="telefono" placeholder="4611234567" autocomplete="tel" />
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label text-light">Contraseña <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <input [type]="showPassword ? 'text' : 'password'" class="form-control border-end-0" id="password" [(ngModel)]="formData.password" name="password" placeholder="Mínimo 6 caracteres" required autocomplete="new-password" />
+                <span class="input-group-text cursor-pointer" (click)="togglePasswordVisibility('password')" role="button" tabindex="0">
+                  <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="confirmPassword" class="form-label text-light">Confirmar Contraseña <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <input [type]="showConfirmPassword ? 'text' : 'password'" class="form-control border-end-0" id="confirmPassword" [(ngModel)]="formData.confirmPassword" name="confirmPassword" placeholder="Confirme su contraseña" required autocomplete="new-password" />
+                <span class="input-group-text cursor-pointer" (click)="togglePasswordVisibility('confirm')" role="button" tabindex="0">
+                  <i [class]="showConfirmPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary-custom w-100 mb-3"
+              [disabled]="loading"
+            >
+              <span *ngIf="!loading">Registrarse</span>
+              <span *ngIf="loading" class="d-flex align-items-center justify-content-center">
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Registrando...
+              </span>
+            </button>
+
+            <div class="text-center">
+              <span class="text-muted">¿Ya tiene una cuenta? </span>
+              <a routerLink="/login" class="fw-semibold">Inicie sesión aquí</a>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

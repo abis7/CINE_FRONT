@@ -1,0 +1,324 @@
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+$bg-dark: #141414;
+$bg-dark-2: #1a1a1a;
+$card-dark: #2a2a2a;
+$accent-red: #e50914;
+$text-white: #ffffff;
+$text-gray: #b3b3b3;
+$border-color: rgba(255, 255, 255, 0.1);
+
+.movie-detail-page {
+  min-height: 100vh;
+  background-color: $bg-dark;
+  color: $text-white;
+}
+
+// Navbar
+.navbar-custom {
+  background-color: $bg-dark-2;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid $border-color;
+    color: $text-white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: $accent-red;
+      border-color: $accent-red;
+    }
+
+    i {
+      font-size: 1.2rem;
+    }
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-white;
+
+    i {
+      color: $accent-red;
+      font-size: 1.4rem;
+    }
+  }
+}
+
+// Loading
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+// Error
+.error-container {
+  padding: 3rem 0;
+
+  .btn-back-list {
+    background-color: $accent-red;
+    border: none;
+    color: $text-white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: darken($accent-red, 10%);
+    }
+  }
+}
+
+// Content
+.content-wrapper {
+  padding: 3rem 0;
+}
+
+// Movie Hero
+.movie-hero {
+  margin-bottom: 3rem;
+
+  .movie-poster {
+    position: relative;
+    aspect-ratio: 2/3;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 200px !important;
+    width: 100% !important;
+
+    .poster-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      i {
+        font-size: 6rem;
+        color: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .movie-rating {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: #ffd700;
+        font-size: 1.3rem;
+      }
+    }
+  }
+
+  .movie-info {
+    .movie-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .badge-genre {
+        background-color: rgba(229, 9, 20, 0.2);
+        color: $accent-red;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .year,
+      .duration {
+        color: $text-gray;
+        font-size: 1rem;
+      }
+
+      .duration {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .movie-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .movie-director {
+      font-size: 1.1rem;
+      color: $text-gray;
+
+      strong {
+        color: $text-white;
+      }
+
+      i {
+        font-size: 1.2rem;
+      }
+    }
+
+    .movie-actions {
+      display: flex;
+      gap: 1rem;
+
+      .btn {
+        padding: 0.7rem 1.5rem;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .btn-edit {
+        background-color: transparent;
+        border: 1px solid $border-color;
+        color: $text-white;
+
+        &:hover {
+          background-color: #0d6efd;
+          border-color: #0d6efd;
+        }
+      }
+
+      .btn-delete {
+        background-color: transparent;
+        border: 1px solid $border-color;
+        color: $text-white;
+
+        &:hover {
+          background-color: $accent-red;
+          border-color: $accent-red;
+        }
+      }
+    }
+
+    .movie-details {
+      background-color: $card-dark;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+
+      .detail-item {
+        display: flex;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid $border-color;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .detail-label {
+          color: $text-gray;
+          font-weight: 500;
+          min-width: 120px;
+        }
+
+        .detail-value {
+          color: $text-white;
+        }
+      }
+    }
+  }
+}
+
+// Synopsis Section
+.synopsis-section {
+  background-color: $card-dark;
+  padding: 2rem;
+  border-radius: 12px;
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: $text-white;
+  }
+
+  .synopsis-text {
+    color: $text-gray;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+// Alerts
+.alert-danger-custom {
+  background: rgba(229, 9, 20, 0.1);
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  color: #ff4d5f;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+
+  i {
+    font-size: 1.2rem;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .navbar-custom {
+    padding: 1rem;
+
+    .navbar-brand {
+      font-size: 1.2rem;
+    }
+  }
+
+  .content-wrapper {
+    padding: 1.5rem 0;
+  }
+
+  .movie-hero {
+    .movie-info {
+      .movie-title {
+        font-size: 1.8rem;
+      }
+
+      .movie-actions {
+        flex-direction: column;
+
+        .btn {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .synopsis-section {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,226 @@
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+$bg-dark: #141414;
+$bg-dark-alt: #181818;
+$card-bg: #2a2a2a;
+$accent-red: #e50914;
+$text-white: #ffffff;
+$text-gray: #d2d2d2;
+$text-muted: #808080;
+
+.edit-profile-page {
+  min-height: 100vh;
+  background: $bg-dark;
+  color: $text-white;
+}
+
+/* NAVBAR */
+.navbar-custom {
+  background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(20,20,20,0.9) 100%);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: $text-white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: $text-white;
+      color: #000;
+    }
+
+    i {
+      font-size: 1.2rem;
+    }
+  }
+
+  .navbar-brand {
+    color: $accent-red;
+    font-size: 1.8rem;
+    font-weight: 700;
+
+    i {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+/* CONTENT */
+.content-wrapper {
+  padding: 3rem 0;
+}
+
+/* PROFILE CARD */
+.profile-card {
+  background: $card-bg;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: $text-white;
+}
+
+/* FORM */
+.form-label {
+  color: $text-gray;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+
+  .text-danger {
+    color: $accent-red;
+  }
+}
+
+.form-control {
+  background: $bg-dark-alt;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: $text-white;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+
+  &:focus {
+    background: $bg-dark-alt;
+    border-color: $text-white;
+    color: $text-white;
+    box-shadow: none;
+    outline: none;
+  }
+
+  &:readonly {
+    background: rgba(255, 255, 255, 0.05);
+    cursor: not-allowed;
+  }
+}
+
+.text-muted {
+  color: $text-muted;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* PASSWORD TOGGLE */
+.toggle-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $text-muted;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $text-white;
+  }
+}
+
+/* BUTTONS */
+.btn-primary-custom {
+  background: $accent-red;
+  border: none;
+  color: $text-white;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: darken($accent-red, 8%);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    background: rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+  }
+}
+
+.btn-danger-custom {
+  background: transparent;
+  border: 1px solid $accent-red;
+  color: $accent-red;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: $accent-red;
+    color: $text-white;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ALERTS */
+.alert-success-custom {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: #10b981;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+
+  i {
+    font-size: 1.2rem;
+  }
+}
+
+.alert-danger-custom {
+  background: rgba(229, 9, 20, 0.1);
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  color: #ff4d5f;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+
+  i {
+    font-size: 1.2rem;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar-custom {
+    padding: 1rem 1.5rem;
+
+    .navbar-brand {
+      font-size: 1.4rem;
+    }
+  }
+
+  .content-wrapper {
+    padding: 1.5rem 0;
+  }
+
+  .profile-card {
+    padding: 1.5rem;
+  }
+}

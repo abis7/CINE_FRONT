@@ -1,0 +1,204 @@
+<div class="edit-profile-page">
+
+  <!-- Navbar -->
+  <nav class="navbar-custom">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center">
+        <button class="btn-back me-3" (click)="goBack()">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <h1 class="navbar-brand mb-0">
+          <i class="bi bi-person-circle me-2"></i>
+          Mi Perfil
+        </h1>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="content-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <!-- Alerts -->
+          <div *ngIf="successMessage" class="alert alert-success-custom mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {{ successMessage }}
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger-custom mb-4">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            {{ errorMessage }}
+          </div>
+
+          <!-- Profile Card -->
+          <div class="profile-card mb-4">
+            <h2 class="section-title">Información Personal</h2>
+            <form (ngSubmit)="onUpdateProfile()">
+              
+              <div class="row g-3">
+                
+                <!-- Nombre -->
+                <div class="col-md-6">
+                  <label for="nombre" class="form-label">
+                    Nombre <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    [(ngModel)]="profileData.nombre"
+                    name="nombre"
+                    required
+                  />
+                </div>
+
+                <!-- Apellidos -->
+                <div class="col-md-6">
+                  <label for="apellidos" class="form-label">
+                    Apellidos <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="apellidos"
+                    [(ngModel)]="profileData.apellidos"
+                    name="apellidos"
+                    required
+                  />
+                </div>
+
+                <!-- Email (readonly) -->
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Correo Electrónico</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    [(ngModel)]="profileData.email"
+                    name="email"
+                    readonly
+                  />
+                  <small class="text-muted">El correo no se puede modificar</small>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="col-md-6">
+                  <label for="telefono" class="form-label">Teléfono</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="telefono"
+                    [(ngModel)]="profileData.telefono"
+                    name="telefono"
+                  />
+                </div>
+
+              </div>
+
+              <!-- Button -->
+              <div class="mt-4">
+                <button type="submit" class="btn btn-primary-custom" [disabled]="loading">
+                  <span *ngIf="!loading">Guardar Cambios</span>
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Password Card -->
+          <div class="profile-card">
+            <h2 class="section-title">Cambiar Contraseña</h2>
+            <form (ngSubmit)="onChangePassword()">
+              
+              <div class="row g-3">
+                
+                <!-- Current Password -->
+                <div class="col-12">
+                  <label for="currentPassword" class="form-label">
+                    Contraseña Actual <span class="text-danger">*</span>
+                  </label>
+                  <div class="position-relative">
+                    <input
+                      [type]="showCurrentPassword ? 'text' : 'password'"
+                      class="form-control"
+                      id="currentPassword"
+                      [(ngModel)]="passwordData.currentPassword"
+                      name="currentPassword"
+                    />
+                    <i
+                      class="bi toggle-icon"
+                      [class.bi-eye]="!showCurrentPassword"
+                      [class.bi-eye-slash]="showCurrentPassword"
+                      (click)="togglePasswordVisibility('current')"
+                    ></i>
+                  </div>
+                </div>
+
+                <!-- New Password -->
+                <div class="col-md-6">
+                  <label for="newPassword" class="form-label">
+                    Nueva Contraseña <span class="text-danger">*</span>
+                  </label>
+                  <div class="position-relative">
+                    <input
+                      [type]="showNewPassword ? 'text' : 'password'"
+                      class="form-control"
+                      id="newPassword"
+                      [(ngModel)]="passwordData.newPassword"
+                      name="newPassword"
+                      placeholder="Mínimo 6 caracteres"
+                    />
+                    <i
+                      class="bi toggle-icon"
+                      [class.bi-eye]="!showNewPassword"
+                      [class.bi-eye-slash]="showNewPassword"
+                      (click)="togglePasswordVisibility('new')"
+                    ></i>
+                  </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-md-6">
+                  <label for="confirmPassword" class="form-label">
+                    Confirmar Contraseña <span class="text-danger">*</span>
+                  </label>
+                  <div class="position-relative">
+                    <input
+                      [type]="showConfirmPassword ? 'text' : 'password'"
+                      class="form-control"
+                      id="confirmPassword"
+                      [(ngModel)]="passwordData.confirmPassword"
+                      name="confirmPassword"
+                      placeholder="Repite la contraseña"
+                    />
+                    <i
+                      class="bi toggle-icon"
+                      [class.bi-eye]="!showConfirmPassword"
+                      [class.bi-eye-slash]="showConfirmPassword"
+                      (click)="togglePasswordVisibility('confirm')"
+                    ></i>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Button -->
+              <div class="mt-4">
+                <button type="submit" class="btn btn-danger-custom" [disabled]="loading">
+                  <span *ngIf="!loading">Cambiar Contraseña</span>
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

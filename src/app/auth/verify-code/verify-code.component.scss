@@ -1,0 +1,235 @@
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+$bg-dark-1: #0a0f18;
+$bg-dark-2: #161d29;
+$card-dark: #1c2430;
+$accent-primary: #e50914;
+$accent-success: #10b981;
+$input-bg: #1f2937;
+$input-border: rgba(255, 255, 255, 0.15);
+$text-white: #ffffff;
+
+// Fondo
+.stream-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $bg-dark-1 0%, $bg-dark-2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Tarjeta principal
+.login-wrapper {
+  background-color: $card-dark;
+  padding: 40px 35px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 440px;
+  color: $text-white;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55);
+}
+
+// Icono grande
+.icon-large {
+  font-size: 3.5rem;
+  color: $accent-primary;
+  display: block;
+}
+
+// Títulos
+.login-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: $text-white;
+  margin-bottom: 12px;
+}
+
+.login-subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+
+  strong {
+    color: $text-white;
+    font-weight: 600;
+  }
+}
+
+// Label
+.form-label-custom {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+// Input especial para código
+.input-code {
+  background: $input-bg;
+  border: 2px solid $input-border;
+  border-radius: 8px;
+  height: 70px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 8px;
+  padding: 10px;
+  color: $text-white;
+  font-family: 'Courier New', monospace;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 6px;
+  }
+
+  &:focus {
+    border-color: $accent-primary;
+    box-shadow: 0 0 0 3px rgba($accent-primary, 0.4);
+    background: $input-bg;
+    color: $text-white;
+  }
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+// Contador
+.text-muted {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+}
+
+// Botón principal
+.btn-login {
+  background-color: $accent-primary;
+  color: $text-white;
+  padding: 13px 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background-color: darken($accent-primary, 10%);
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    background-color: rgba(255, 255, 255, 0.15);
+    cursor: not-allowed;
+  }
+}
+
+// Botón link (Reenviar código)
+.btn-link-custom {
+  background: transparent;
+  border: none;
+  color: $accent-primary;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    color: lighten($accent-primary, 10%);
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+  }
+
+  i {
+    font-size: 1rem;
+  }
+}
+
+// Links
+.link-light-custom {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $text-white;
+    text-decoration: underline;
+  }
+
+  i {
+    font-size: 0.85rem;
+  }
+}
+
+// Alertas
+.alert-danger-custom {
+  background: rgba(229, 9, 20, 0.1);
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  color: #ff4d5f;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+.alert-success-custom {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: $accent-success;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+// Animación de entrada
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 576px) {
+  .login-wrapper {
+    padding: 30px 25px;
+  }
+
+  .login-title {
+    font-size: 1.6rem;
+  }
+
+  .icon-large {
+    font-size: 3rem;
+  }
+
+  .input-code {
+    height: 60px;
+    font-size: 1.6rem;
+    letter-spacing: 6px;
+  }
+}

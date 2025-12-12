@@ -1,0 +1,114 @@
+/* ======== FONDO TIPO NETFLIX ======== */
+.gradient-bg {
+  min-height: 100vh;
+  background: url('https://assets.nflxext.com/ffe/siteui/vlv3/0d6a5be4-787e-4e4b-9778-94a58f26349d/web/CA-en-20230807-popsignuptwoweeks-perspective_alpha_website_large.jpg')
+    center center / cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gradient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(3px);
+}
+
+/* ======== CARD ESTILO NETFLIX ======== */
+.custom-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 8px;
+  padding: 3rem;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  width: 100%;
+}
+
+.custom-card h1 {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ======== ANIMACIÓN DE ENTRADA ======== */
+.fade-in {
+  animation: fadeInUp .7s ease both;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== INPUTS TIPO NETFLIX ======== */
+.form-control {
+  background: #333 !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.9rem !important;
+  border-radius: 4px !important;
+  transition: background .2s ease;
+}
+
+.form-control::placeholder {
+  color: #b3b3b3;
+}
+
+.form-control:focus {
+  background: #454545 !important;
+  box-shadow: 0 0 0 2px #e50914;
+}
+
+/* ======== LABELS ======== */
+.form-label {
+  color: #b3b3b3;
+  font-size: 0.9rem;
+}
+
+/* ======== BOTÓN TIPO NETFLIX ======== */
+.btn-primary-custom {
+  background: #e50914 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 0.9rem;
+  border-radius: 4px;
+  margin-top: 10px;
+  transition: background .2s ease;
+}
+
+.btn-primary-custom:hover {
+  background: #f6121d !important;
+}
+
+/* ======== INPUT GROUP (ICONO DEL OJO) ======== */
+.input-group-text {
+  background: #333 !important;
+  border: none !important;
+  cursor: pointer;
+  color: #b3b3b3 !important;
+}
+
+.input-group-text:hover {
+  background: #454545 !important;
+}
+
+/* ======== ALERTAS ======== */
+.alert-success {
+  background: rgba(0, 128, 0, 0.2) !important;
+  border-left: 5px solid #10B981 !important;
+  border: none;
+  color: #10B981 !important;
+}
+
+.alert-danger {
+  background: rgba(200, 22, 29, 0.2) !important;
+  border-left: 5px solid #e50914 !important;
+  border: none;
+  color: #e50914 !important;
+}

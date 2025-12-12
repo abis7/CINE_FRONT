@@ -1,0 +1,144 @@
+<div class="movie-form-page">
+
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <button class="btn-back me-3" (click)="cancel()">
+                    <i class="bi bi-arrow-left"></i>
+                </button>
+                <h1 class="navbar-brand mb-0">
+                    <i class="bi bi-film me-2"></i>
+                    {{ isEditMode ? 'Editar Película' : 'Nueva Película' }}
+                </h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <!-- Success Alert -->
+                    <div *ngIf="successMessage" class="alert alert-success-custom mb-4">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        {{ successMessage }}
+                    </div>
+
+                    <!-- Error Alert -->
+                    <div *ngIf="errorMessage" class="alert alert-danger-custom mb-4">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+                        {{ errorMessage }}
+                    </div>
+
+                    <!-- Form Card -->
+                    <div class="form-card">
+                        <form (ngSubmit)="onSubmit()">
+
+                            <div class="row g-3">
+
+                                <!-- Título -->
+                                <div class="col-12">
+                                    <label for="titulo" class="form-label">
+                                        Título <span class="text-danger"></span>
+                                    </label>
+                                    <input type="text" class="form-control" id="titulo" [(ngModel)]="movieData.titulo"
+                                        name="titulo" placeholder="pelicula" required />
+                                </div>
+
+                                <!-- Director -->
+                                <div class="col-md-6">
+                                    <label for="director" class="form-label">
+                                        Director <span class="text-danger"></span>
+                                    </label>
+                                    <input type="text" class="form-control" id="director"
+                                        [(ngModel)]="movieData.director" name="director"
+                                        placeholder="Director" required />
+                                </div>
+
+                                <!-- Género -->
+                                <div class="col-md-6">
+                                    <label for="genero" class="form-label">
+                                        Género <span class="text-danger"></span>
+                                    </label>
+                                    <select class="form-select" id="genero" [(ngModel)]="movieData.genero" name="genero"
+                                        required>
+                                        <option value="">Seleccione un género</option>
+                                        <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+                                    </select>
+                                </div>
+
+                                <!-- Año -->
+                                <div class="col-md-4">
+                                    <label for="anio" class="form-label">Año</label>
+                                    <input type="number" class="form-control" id="anio" [(ngModel)]="movieData.anio"
+                                        name="anio" min="1800" [max]="maxYear" />
+                                </div>
+
+                                <!-- Duración -->
+                                <div class="col-md-4">
+                                    <label for="duracion" class="form-label">Duración (min)</label>
+                                    <input type="number" class="form-control" id="duracion"
+                                        [(ngModel)]="movieData.duracion_minutos" name="duracion" min="1"
+                                        placeholder="120" />
+                                </div>
+
+                                <!-- Calificación -->
+                                <div class="col-md-4">
+                                    <label for="calificacion" class="form-label">
+                                        Calificación (0-10)
+                                    </label>
+                                    <input type="number" class="form-control" id="calificacion"
+                                        [(ngModel)]="movieData.calificacion" name="calificacion" min="0" max="10"
+                                        step="0.1" placeholder="8.5" />
+                                </div>
+
+                                <!-- País de Origen -->
+                                <div class="col-md-6">
+                                    <label for="pais" class="form-label">País de Origen</label>
+                                    <input type="text" class="form-control" id="pais"
+                                        [(ngModel)]="movieData.pais_origen" name="pais"
+                                        placeholder="Pais" />
+                                </div>
+
+                                <!-- Fecha de Estreno -->
+                                <div class="col-md-6">
+                                    <label for="fecha" class="form-label">Fecha de Estreno</label>
+                                    <input type="date" class="form-control" id="fecha"
+                                        [(ngModel)]="movieData.fecha_estreno" name="fecha" />
+                                </div>
+
+                                <!-- Sinopsis -->
+                                <div class="col-12">
+                                    <label for="sinopsis" class="form-label">Sinopsis</label>
+                                    <textarea class="form-control" id="sinopsis" [(ngModel)]="movieData.sinopsis"
+                                        name="sinopsis" rows="4"
+                                        placeholder="Escribe una breve descripción de la película..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="form-actions mt-4">
+                                <button type="button" class="btn btn-cancel" (click)="cancel()" [disabled]="loading">
+                                    Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-submit" [disabled]="loading">
+                                    <span *ngIf="!loading">
+                                        {{ isEditMode ? 'Actualizar' : 'Crear' }} Película
+                                    </span>
+                                    <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

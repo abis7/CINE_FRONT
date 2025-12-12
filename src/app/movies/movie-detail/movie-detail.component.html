@@ -1,0 +1,121 @@
+<div class="movie-detail-page">
+  
+  <!-- Navbar -->
+  <nav class="navbar-custom">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center">
+        <button class="btn-back me-3" (click)="goBack()">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <h1 class="navbar-brand mb-0">
+          <i class="bi bi-film me-2"></i>
+          Detalles de Película
+        </h1>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage && !loading" class="error-container">
+    <div class="container">
+      <div class="alert alert-danger-custom">
+        <i class="bi bi-exclamation-circle-fill me-2"></i>
+        {{ errorMessage }}
+      </div>
+      <button class="btn btn-back-list" (click)="goBack()">
+        Volver al listado
+      </button>
+    </div>
+  </div>
+
+  <!-- Movie Detail -->
+  <div *ngIf="movie && !loading" class="content-wrapper">
+    <div class="container">
+      
+      <!-- Hero Section -->
+      <div class="movie-hero">
+        <div class="row g-4">
+          
+          <!-- Poster -->
+          <div class="col-md-4">
+            <div class="movie-poster">
+              <div class="poster-placeholder">
+                <i class="bi bi-film"></i>
+              </div>
+              <div class="movie-rating">
+                <i class="bi bi-star-fill"></i>
+                <span>{{ movie.calificacion || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="col-md-8">
+            <div class="movie-info">
+              
+              <div class="movie-meta mb-3">
+                <span class="badge-genre">{{ movie.genero }}</span>
+                <span class="year">{{ movie.anio }}</span>
+                <span class="duration" *ngIf="movie.duracion_minutos">
+                  <i class="bi bi-clock me-1"></i>
+                  {{ movie.duracion_minutos }} min
+                </span>
+              </div>
+
+              <h1 class="movie-title">{{ movie.titulo }}</h1>
+
+              <div class="movie-director mb-3">
+                <i class="bi bi-person-fill me-2"></i>
+                Dirigida por <strong>{{ movie.director }}</strong>
+              </div>
+
+              <div class="movie-actions mb-4">
+                <button class="btn btn-edit" (click)="editMovie()">
+                  <i class="bi bi-pencil me-2"></i>
+                  Editar
+                </button>
+                <button class="btn btn-delete" (click)="deleteMovie()">
+                  <i class="bi bi-trash me-2"></i>
+                  Eliminar
+                </button>
+              </div>
+
+              <!-- Additional Info -->
+              <div class="movie-details">
+                <div class="detail-item" *ngIf="movie.pais_origen">
+                  <span class="detail-label">País:</span>
+                  <span class="detail-value">{{ movie.pais_origen }}</span>
+                </div>
+                <div class="detail-item" *ngIf="movie.fecha_estreno">
+                  <span class="detail-label">Estreno:</span>
+                  <span class="detail-value">{{ formatDate(movie.fecha_estreno) }}</span>
+                </div>
+                <div class="detail-item" *ngIf="movie.fecha_registro">
+                  <span class="detail-label">Registrada:</span>
+                  <span class="detail-value">{{ formatDate(movie.fecha_registro) }}</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Synopsis Section -->
+      <div class="synopsis-section" *ngIf="movie.sinopsis">
+        <h2 class="section-title">Sinopsis</h2>
+        <p class="synopsis-text">{{ movie.sinopsis }}</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>

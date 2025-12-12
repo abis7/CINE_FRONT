@@ -1,0 +1,84 @@
+<div class="stream-bg d-flex align-items-center justify-content-center p-3">
+  <div class="login-wrapper fade-in">
+    
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <i class="bi bi-shield-lock-fill icon-large mb-3"></i>
+      <h1 class="login-title">Verificación de Código</h1>
+      <p class="login-subtitle">
+        Ingresa el código de 6 dígitos que enviamos a<br>
+        <strong class="text-white">{{ email }}</strong>
+      </p>
+    </div>
+
+    <!-- Success Alert -->
+    <div *ngIf="successMessage" class="alert alert-success-custom">
+      <i class="bi bi-check-circle-fill me-2"></i>
+      {{ successMessage }}
+    </div>
+
+    <!-- Error Alert -->
+    <div *ngIf="errorMessage" class="alert alert-danger-custom">
+      <i class="bi bi-exclamation-circle-fill me-2"></i>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()">
+      
+      <!-- Code Input -->
+      <div class="mb-4">
+        <label for="code" class="form-label-custom text-center d-block mb-3">
+          Código de Verificación
+        </label>
+        <input
+          type="text"
+          class="form-control input-code text-center"
+          id="code"
+          [(ngModel)]="code"
+          (input)="onCodeInput($event)"
+          name="code"
+          placeholder="000000"
+          maxlength="6"
+          required
+          autocomplete="off"
+        />
+        <div class="text-center mt-2">
+          <small class="text-muted">{{ code.length }}/6 dígitos</small>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn btn-login w-100 mb-3"
+        [disabled]="loading || code.length !== 6"
+      >
+        <span *ngIf="!loading">Verificar Código</span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+      </button>
+
+      <!-- Resend Code -->
+      <div class="text-center mb-3">
+        <button
+          type="button"
+          class="btn btn-link-custom"
+          (click)="resendCode()"
+          [disabled]="loading"
+        >
+          <i class="bi bi-arrow-clockwise me-2"></i>
+          Reenviar código
+        </button>
+      </div>
+
+      <!-- Back Link -->
+      <div class="text-center mt-3">
+        <a routerLink="/forgot-password" class="link-light-custom">
+          Usar otro correo
+        </a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
